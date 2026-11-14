@@ -1,0 +1,1129 @@
+
+/* CONFIGURACIÓN GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #101014;
+    color: white;
+}
+
+/* PORTADA */
+
+.hero {
+    position: relative;
+    width: 100%;
+    min-height: 650px;
+    height: 100svh;
+    overflow: hidden;
+
+    background-image: url("assets/muro_barranco.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+/* OSCURECER LIGERAMENTE EL FONDO */
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    z-index: 1;
+}
+
+/* NOMBRE */
+
+.hero-name {
+    position: absolute;
+    top: 12%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 95%;
+
+    text-align: center;
+    font-size: clamp(40px, 7vw, 110px);
+    font-weight: 900;
+    white-space: nowrap;
+
+    z-index: 2;
+    animation: aparecerNombre 1.2s ease-out both;
+}
+
+/* FOTO PERSONAL */
+
+.hero-person {
+    position: absolute;
+    bottom: 0;
+    left: 38%;
+    transform: translateX(-50%);
+
+    height: 75%;
+    width: auto;
+    max-width: 90%;
+    object-fit: contain;
+    object-position: bottom;
+
+    z-index: 3;
+    animation: aparecerPersona 1.4s ease-out both;
+}
+
+/* TEXTO UGC */
+
+.hero-title {
+    position: absolute;
+    top: 40%;
+    right: 5%;
+    text-align: center;
+    z-index: 4;
+    animation: aparecerTexto 1.2s ease-out 0.5s both;
+}
+
+.hero-title span {
+    display: block;
+    font-size: clamp(50px, 8vw, 120px);
+    font-weight: 900;
+    line-height: 0.9;
+}
+
+.hero-title p {
+    font-size: clamp(20px, 2.5vw, 38px);
+    font-weight: bold;
+}
+
+/* BOTÓN MENÚ */
+
+.menu-button {
+    position: absolute;
+    bottom: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    background: white;
+    color: #4b2a1b;
+    padding: 12px 45px;
+    border-radius: 8px;
+
+    font-size: 20px;
+    font-weight: bold;
+    text-decoration: none;
+
+    z-index: 5;
+    transition: background 0.3s;
+}
+
+.menu-button:hover {
+    background: #e4c4a7;
+}
+
+/* SECCIÓN MENÚ */
+
+.menu-section {
+    min-height: 500px;
+    background: #512d1d;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 70px 20px;
+}
+
+.menu-section h2 {
+    font-size: clamp(65px, 10vw, 130px);
+    margin-bottom: 35px;
+}
+
+.menu-section nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.menu-section nav a {
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    text-decoration: underline;
+    transition: transform 0.3s;
+}
+
+.menu-section nav a:hover {
+    transform: scale(1.1);
+}
+
+/* ANIMACIONES */
+
+@keyframes aparecerNombre {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -30px);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+@keyframes aparecerPersona {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 50px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(1);
+    }
+}
+
+@keyframes aparecerTexto {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* VERSIÓN MÓVIL */
+
+@media (max-width: 768px) {
+
+    .hero {
+        height: 480px;
+        min-height: 0;
+        background-position: center center;
+        background-size: cover;
+    }
+
+    .hero-name {
+        top: 15%;
+        font-size: clamp(28px, 7.5vw, 55px);
+    }
+
+    .hero-person {
+        left: 43%;
+        height: 65%;
+    }
+
+    .hero-title {
+        top: 38%;
+        right: 5%;
+    }
+
+    .hero-title span {
+        font-size: clamp(50px, 13vw, 90px);
+    }
+
+    .hero-title p {
+        font-size: 22px;
+    }
+
+    .menu-button {
+        bottom: 8%;
+        padding: 10px 35px;
+    }
+
+    .menu-section h2 {
+        font-size: 65px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .hero-name,
+    .hero-person,
+    .hero-title {
+        animation: none;
+    }
+}
+
+
+/* MENÚ DEL PORTFOLIO */
+
+.menu-section {
+    background: #512d1d;
+    min-height: 400px;
+    padding: 40px 20px 55px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.menu-section h2 {
+    font-size: clamp(65px, 18vw, 100px);
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 45px;
+    text-align: center;
+}
+
+.menu-section .menu-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 35px;
+    row-gap: 24px;
+    width: 100%;
+    max-width: 450px;
+}
+
+.menu-section .menu-links a {
+    color: white;
+    font-size: clamp(17px, 4.8vw, 24px);
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.menu-section .menu-links a:hover {
+    transform: scale(1.06);
+    opacity: 0.75;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .menu-section .menu-links a {
+        transition: none;
+    }
+}
+
+
+/* ==========================
+   SOBRE MÍ - MOBILE FIRST
+========================== */
+
+.about-section {
+    background: #dedbd5;
+    color: #512d1d;
+    overflow: hidden;
+}
+
+.about-container {
+    position: relative;
+    width: 100%;
+    min-height: 560px;
+    overflow: hidden;
+}
+
+/* FOTOGRAFÍA */
+
+.about-person {
+    position: absolute;
+    right: -12%;
+    bottom: 0;
+
+    width: 112%;
+    height: auto;
+
+    z-index: 1;
+}
+
+/* TEXTOS */
+
+.about-content {
+    position: relative;
+    z-index: 2;
+    padding: 55px 10%;
+}
+
+.about-content h2 {
+    font-size: clamp(34px, 8vw, 46px);
+    font-weight: 800;
+    margin-bottom: 18px;
+}
+
+.about-description {
+    font-size: clamp(17px, 4.5vw, 24px);
+    line-height: 1.4;
+    margin-bottom: 55px;
+}
+
+.about-list {
+    padding-left: 22px;
+    font-size: 15px;
+    line-height: 2;
+}
+
+/* ORDENADOR */
+
+@media (min-width: 769px) {
+
+    .about-container {
+        min-height: 580px;
+        max-width: 1400px;
+        margin: auto;
+    }
+
+    .about-person {
+        width: 65%;
+        right: 0;
+    }
+
+    .about-content {
+        padding: 90px 8%;
+    }
+
+    .about-content h2 {
+        font-size: 55px;
+    }
+
+    .about-description {
+        font-size: 24px;
+    }
+
+    .about-list {
+        font-size: 17px;
+    }
+}
+
+
+/* =========================
+   PORTFOLIO UGC
+========================= */
+
+.portfolio-section {
+    background: #364439;
+    color: #f2eee8;
+    padding: 50px 0 55px;
+    overflow: hidden;
+    text-align: center;
+}
+
+.portfolio-section h2 {
+    font-size: clamp(38px, 9vw, 55px);
+    margin-bottom: 12px;
+}
+
+.portfolio-category {
+    display: inline-block;
+    background: #b7b6b3;
+    color: #364439;
+    padding: 5px 12px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 30px;
+}
+
+.portfolio-carousel {
+    position: relative;
+    width: 100%;
+}
+
+.carousel-track {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 370px;
+}
+
+.video-slide {
+    flex: 0 0 21%;
+    min-width: 0;
+    opacity: 0.5;
+    transform: scale(0.82);
+    transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.video-slide.active {
+    flex-basis: 48%;
+    opacity: 1;
+    transform: scale(1);
+}
+
+.video-frame {
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #17221b;
+    position: relative;
+}
+
+.video-frame iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.video-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 32px;
+}
+
+.video-name {
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 12px;
+}
+
+.video-slide.active .video-name {
+    font-size: 17px;
+}
+
+.carousel-arrow {
+    position: absolute;
+    top: 40%;
+    z-index: 10;
+    border: 0;
+    background: rgba(0,0,0,0.5);
+    color: white;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.carousel-arrow.prev {
+    left: 8px;
+}
+
+.carousel-arrow.next {
+    right: 8px;
+}
+
+.carousel-counter {
+    margin-top: 20px;
+    font-size: 13px;
+    opacity: 0.7;
+}
+
+/* ORDENADOR */
+
+@media (min-width: 769px) {
+    .portfolio-carousel {
+        max-width: 1000px;
+        margin: auto;
+    }
+
+    .carousel-track {
+        gap: 30px;
+    }
+
+    .video-slide {
+        flex-basis: 22%;
+    }
+
+    .video-slide.active {
+        flex-basis: 32%;
+    }
+
+    .video-name {
+        font-size: 16px;
+    }
+
+    .carousel-arrow.prev {
+        left: 0;
+    }
+
+    .carousel-arrow.next {
+        right: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .video-slide {
+        transition: none;
+    }
+}
+
+
+/* MINIATURAS DEL CARRUSEL */
+
+.video-placeholder {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: none;
+    cursor: pointer;
+    overflow: hidden;
+    background: #17221b;
+}
+
+.video-thumbnail {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.play-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+
+    background: rgba(0, 0, 0, 0.55);
+    color: white;
+    font-size: 20px;
+}
+
+.video-slide:not(.active) .play-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+}
+
+
+/* =========================
+   RESULTADOS - MOBILE FIRST
+========================= */
+
+.results-section {
+    background: #dedbd5;
+    color: #364439;
+    padding: 55px 0 65px;
+    text-align: center;
+    overflow: hidden;
+}
+
+.results-section h2 {
+    font-size: clamp(38px, 9vw, 55px);
+    font-weight: 800;
+    margin-bottom: 45px;
+}
+
+/* CARRUSEL */
+
+.results-carousel {
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.results-track {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.results-slide {
+    flex: 0 0 21%;
+    min-width: 0;
+    opacity: 0.5;
+    transform: scale(0.82);
+    transition: opacity 0.4s, transform 0.4s;
+}
+
+.results-slide.active {
+    flex-basis: 48%;
+    opacity: 1;
+    transform: scale(1);
+}
+
+.results-frame {
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #364439;
+}
+
+.results-frame iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.results-thumbnail {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: #364439;
+    cursor: pointer;
+}
+
+.results-thumbnail img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    font-size: 0;
+}
+
+.results-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: grid;
+    place-items: center;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.6);
+    color: white;
+    font-size: 20px;
+}
+
+.results-views {
+    margin-top: 12px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.results-slide.active .results-views {
+    font-size: 20px;
+}
+
+/* FLECHAS */
+
+.results-arrow {
+    position: absolute;
+    top: 40%;
+    z-index: 5;
+    border: none;
+    background: rgba(54,68,57,0.85);
+    color: white;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.results-prev { left: 8px; }
+.results-next { right: 8px; }
+
+.results-counter {
+    margin-top: 25px;
+    font-size: 14px;
+    opacity: 0.75;
+}
+
+/* ESTADÍSTICAS */
+
+.social-stats {
+    max-width: 650px;
+    margin: 60px auto 0;
+    padding: 0 5%;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.social-row {
+    display: grid;
+    grid-template-columns: 55px repeat(3, minmax(0, 1fr));
+    align-items: center;
+    gap: 8px;
+}
+
+.social-logo {
+    width: 43px;
+    height: 43px;
+    object-fit: contain;
+}
+
+.social-metric {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.social-metric img {
+    width: 21px;
+    height: 21px;
+    object-fit: contain;
+}
+
+.metric-icon {
+    font-size: 25px;
+    line-height: 1;
+}
+
+.social-metric strong {
+    font-size: clamp(11px, 2.8vw, 17px);
+    white-space: nowrap;
+}
+
+/* ORDENADOR */
+
+@media (min-width: 769px) {
+    .results-track {
+        gap: 30px;
+    }
+
+    .results-slide {
+        flex-basis: 22%;
+    }
+
+    .results-slide.active {
+        flex-basis: 32%;
+    }
+
+    .results-prev { left: 0; }
+    .results-next { right: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .results-slide {
+        transition: none;
+    }
+}
+
+/* ==========================
+   SERVICIOS - MOBILE FIRST
+========================== */
+
+.services-section {
+    position: relative;
+    width: 100%;
+    min-height: 550px;
+
+    background-color: #080808;
+    background-image: url("assets/discobolo.webp");
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    background-size: cover;
+
+    color: #eeebe5;
+    overflow: hidden;
+}
+
+/* CONTENIDO */
+
+.services-content {
+    position: relative;
+    z-index: 2;
+    padding: 40px 7%;
+}
+
+.services-content h2 {
+    font-size: clamp(34px, 8vw, 44px);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 26px;
+}
+
+/* LISTA */
+
+.services-list {
+    padding-left: 28px;
+    margin: 0;
+}
+
+.services-list li {
+    font-size: clamp(16px, 4vw, 21px);
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 15px;
+}
+
+/* ORDENADOR */
+
+@media (min-width: 769px) {
+
+    .services-section {
+        min-height: 650px;
+        background-position: center 45%;
+    }
+
+    .services-content {
+        padding: 75px 8%;
+    }
+
+    .services-content h2 {
+        font-size: 55px;
+    }
+
+    .services-list li {
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+}
+
+
+/* ==========================
+   FAQ - MOBILE FIRST
+========================== */
+
+.faq-section {
+    background: #dedbd5;
+    color: #364439;
+    padding: 55px 7% 75px;
+    text-align: center;
+}
+
+.faq-container {
+    width: 100%;
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+.faq-container h2 {
+    font-size: clamp(36px, 9vw, 48px);
+    font-weight: 800;
+    margin-bottom: 55px;
+}
+
+.faq-item {
+    margin-bottom: 55px;
+}
+
+.faq-item:last-child {
+    margin-bottom: 0;
+}
+
+.faq-item h3 {
+    font-size: clamp(16px, 4.3vw, 21px);
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 8px;
+}
+
+.faq-item p {
+    font-size: clamp(14px, 3.6vw, 17px);
+    font-weight: 400;
+    line-height: 1.5;
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+/* ORDENADOR */
+
+@media (min-width: 769px) {
+
+    .faq-section {
+        padding: 90px 8% 110px;
+    }
+
+    .faq-container h2 {
+        font-size: 55px;
+        margin-bottom: 70px;
+    }
+
+    .faq-item {
+        margin-bottom: 65px;
+    }
+
+    .faq-item h3 {
+        font-size: 23px;
+    }
+
+    .faq-item p {
+        font-size: 17px;
+    }
+}
+
+
+
+/* ==========================
+   CONTACTO - MOBILE FIRST
+========================== */
+
+.contact-section {
+    position: relative;
+    width: 100%;
+    min-height: 420px;
+
+    background-color: #111;
+    background-image:
+        linear-gradient(
+            rgba(0, 0, 0, 0.48),
+            rgba(0, 0, 0, 0.48)
+        ),
+        url("assets/samuperu.webp");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    color: white;
+    overflow: hidden;
+}
+
+/* CONTENIDO */
+
+.contact-content {
+    position: relative;
+    z-index: 2;
+    padding: 45px 7%;
+}
+
+.contact-content h2 {
+    font-size: clamp(34px, 8vw, 45px);
+    font-weight: 800;
+    margin-bottom: 28px;
+}
+
+/* ENLACES */
+
+.contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    color: white;
+    text-decoration: none;
+
+    font-size: clamp(14px, 3.5vw, 22px);
+    font-weight: 700;
+
+    transition:
+        opacity 0.25s ease,
+        transform 0.25s ease;
+}
+
+.contact-item:hover {
+    opacity: 0.8;
+    transform: translateX(5px);
+}
+
+/* ICONOS */
+
+.contact-icon {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+/* EVITAR DESBORDAMIENTO */
+
+.contact-item span {
+    overflow-wrap: anywhere;
+}
+
+/* ==========================
+   ORDENADOR
+========================== */
+
+@media (min-width: 769px) {
+
+    .contact-section {
+        min-height: 500px;
+        background-position: center 45%;
+    }
+
+    .contact-content {
+        padding: 65px 8%;
+    }
+
+    .contact-content h2 {
+        font-size: 55px;
+        margin-bottom: 35px;
+    }
+
+    .contact-links {
+        gap: 28px;
+    }
+
+    .contact-item {
+        font-size: 25px;
+        gap: 20px;
+    }
+
+    .contact-icon {
+        width: 50px;
+        height: 50px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .contact-item {
+        transition: none;
+    }
+}
+
+
+
+/* ==========================
+   SOBRE MÍ - ORDENADOR
+========================== */
+
+@media (min-width: 769px) {
+
+    .about-container {
+        position: relative;
+        width: 100%;
+        max-width: 1600px;
+        min-height: 580px;
+        margin: 0 auto;
+        overflow: hidden;
+    }
+
+    .about-person {
+        position: absolute;
+        width: auto;
+        height: 92%;
+        max-width: none;
+
+        right: 5%;
+        bottom: 0;
+        left: auto;
+
+        object-fit: contain;
+        object-position: bottom center;
+    }
+
+    .about-content {
+        position: relative;
+        z-index: 2;
+        width: 48%;
+        padding: 90px 0 60px 8%;
+    }
+
+    .about-content h2 {
+        font-size: clamp(40px, 4vw, 55px);
+        margin-bottom: 25px;
+    }
+
+    .about-description {
+        font-size: 22px;
+        line-height: 1.45;
+        margin-bottom: 55px;
+    }
+
+    .about-list {
+        font-size: 17px;
+        line-height: 2;
+    }
+}
+
