@@ -131,22 +131,22 @@ renderCarousel();
 const resultsVideos = [
     {
         views: "1.7m",
-        id: "1qOdQgt0v6OTi9_5SMFJLy4akemYwxma4",
+        id: "7686215946263989526",
         thumbnail: "assets/1.7m.webp"
     },
     {
         views: "1.5m",
-        id: "1BwOIFSSUF3uCBiZKfXWkcvBtjfBS0WlD",
+        id: "7666150507009953046",
         thumbnail: "assets/1.5m.webp"
     },
     {
         views: "800k",
-        id: "18aULawqr-3qXPmRwowkzPUA5SANd8bfQ",
+        id: "7587084146011426070",
         thumbnail: "assets/800k.webp"
     },
     {
         views: "906k",
-        id: "1AazrpAxgSqtt9KQSaR4IYHqnYoZqKEkT",
+        id: "7667232427605069078",
         thumbnail: "assets/906k.webp"
     }
 ];
@@ -176,7 +176,7 @@ function createResultSlide(index, position) {
         const iframe = document.createElement("iframe");
 
         iframe.src =
-            `https://drive.google.com/file/d/${video.id}/preview`;
+            `https://www.tiktok.com/player/v1/${video.id}?description=0&music_info=0&loop=1`;
 
         iframe.title = `Vídeo con ${video.views} visualizaciones`;
         iframe.allow = "autoplay; fullscreen";
