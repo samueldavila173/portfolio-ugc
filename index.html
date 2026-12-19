@@ -1,315 +1,192 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Samuel Dávila | UGC Creator</title>
-
-    <link rel="stylesheet" href="style.css">
-    <script src="scripts.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Samuel Dávila · Creador de contenido y UGC</title>
+  <meta name="description" content="Creador de contenido en A Coruña. Campañas en Instagram y TikTok, vídeos UGC para marcas y una selección de mis publicaciones orgánicas.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/sd.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="scripts.js" defer></script>
 </head>
-
 <body>
-
-    <main>
-        <section class="hero" id="inicio">
-
-            <div class="hero-overlay"></div>
-
-            <h1 class="hero-name">SAMUEL DÁVILA</h1>
-
-            <div class="hero-title">
-                <span>UGC</span>
-                <p>Creator</p>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="ig" viewBox="0 0 24 24"><g stroke="currentColor" fill="none" stroke-width="2.1"><rect x="2.2" y="2.2" width="19.6" height="19.6" rx="5.8"/><circle cx="12" cy="12" r="4.65"/></g><circle cx="18" cy="6" r="1.32"/></symbol>
+    <symbol id="tt" viewBox="0 0 24 24"><path d="M16.2 1c.2 3.48 2.45 5.85 5.91 6.07v4.21a10.38 10.38 0 0 1-5.86-1.83v6.38a7.26 7.26 0 1 1-6.12-7.15v4.32a3.03 3.03 0 1 0 1.87 2.83V1z"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.85"><path d="M20 10c0 5-6 10.4-7.6 11.6a.68.68 0 0 1-.8 0C10 20.4 4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.9"/></g></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M5.3 4.65a1.82 1.82 0 0 1 2.76-1.58l12.2 7.35a1.84 1.84 0 0 1 0 3.16l-12.2 7.35a1.82 1.82 0 0 1-2.76-1.58z"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="copy-icon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12.5" height="13" rx="2.7"/><path d="M15.8 5a2 2 0 0 0-2-2H6a3 3 0 0 0-3 3v7.8a2 2 0 0 0 2 2"/></g></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 7.8 6.1a2 2 0 0 0 2.4 0L21 6"/></g></symbol>
+  </svg>
+  <a class="skip" href="#inicio">Ir al contenido</a>
+  <header class="top">
+    <div class="wrap bar">
+      <a href="#inicio" class="logo" aria-label="Samuel Dávila, inicio">SD<span>.</span></a>
+      <a href="#contacto" class="pill top-cta">Contacto</a>
+      <button id="menu-button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+      <nav id="menu" aria-label="Principal">
+        <a href="#colaboraciones">Colaboraciones</a>
+        <a href="#portfolio">Portfolio UGC</a>
+        <a href="#resultados">Resultados</a>
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="inicio" aria-labelledby="nombre">
+      <div class="wrap hero-inside">
+        <div class="hero-text">
+          <p class="place"><svg aria-hidden="true"><use href="#pin"/></svg>A Coruña, España</p>
+          <h1 id="nombre">Samuel Dávila<span>.</span></h1>
+          <p class="role">Creador de contenido y UGC</p>
+          <div class="hero-actions">
+            <a class="pill primary" href="#colaboraciones">Ver mi trabajo</a>
+            <div class="socials">
+              <a href="https://www.instagram.com/samudavilaa/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Samuel"><svg aria-hidden="true"><use href="#ig"/></svg></a>
+              <a href="https://www.tiktok.com/@samudavila_" target="_blank" rel="noopener noreferrer" aria-label="TikTok de Samuel"><svg aria-hidden="true"><use href="#tt"/></svg></a>
             </div>
-
-            <a href="#menu" class="menu-button">
-                Menú
-            </a>
-
-        </section>
-
-        <section id="menu" class="menu-section">
-
-            <h2>MENU</h2>
-
-            <nav class="menu-links">
-                <a href="#sobre-mi">Sobre mí</a>
-                <a href="#portfolio">Portfolio</a>
-
-                <a href="#resultados">Resultados</a>
-                <a href="#servicios">Servicios</a>
-
-                <a href="#contacto">Contacto</a>
-                <a href="#faq">FAQ</a>
-            </nav>
-
-        </section>
-
-
-        <!-- SECCIÓN SOBRE MÍ -->
-
-        <section id="sobre-mi" class="about-section">
-
-            <div class="about-container">
-
-                <img
-                    src="assets/sobre-mi.webp"
-                    alt="Samuel Dávila, creador UGC"
-                    class="about-person"
-                    loading="lazy"
-                >
-
-                <div class="about-content">
-                    <h2>Sobre mí</h2>
-
-                    <p class="about-description">
-                        Convierto ideas<br>
-                        en historias que<br>
-                        captan la<br>
-                        atención
-                    </p>
-
-                    <ul class="about-list">
-                        <li>A Coruña, España</li>
-                        <li>Vídeos orgánicos</li>
-                        <li>Storytelling</li>
-                    </ul>
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- PORTFOLIO UGC -->
-
-        <section id="portfolio" class="portfolio-section">
-
-            <h2>Portfolio</h2>
-
-            <div class="portfolio-category">
-                Deporte & Outdoor
-            </div>
-
-            <div class="portfolio-carousel">
-
-                <button class="carousel-arrow prev"
-                        aria-label="Vídeo anterior">
-                    &#8592;
-                </button>
-
-                <div class="carousel-track" id="carouselTrack">
-                </div>
-
-                <button class="carousel-arrow next"
-                        aria-label="Vídeo siguiente">
-                    &#8594;
-                </button>
-
-            </div>
-
-            <div class="carousel-counter" id="carouselCounter">
-                1 / 4
-            </div>
-
-        </section>
-
-        <!-- SECCIÓN RESULTADOS -->
-
-        <section id="resultados" class="results-section">
-
-            <h2>Resultados</h2>
-
-            <div class="results-carousel">
-
-                <button class="results-arrow results-prev"
-                        aria-label="Vídeo anterior">
-                    &#8592;
-                </button>
-
-                <div class="results-track" id="resultsTrack">
-                </div>
-
-                <button class="results-arrow results-next"
-                        aria-label="Vídeo siguiente">
-                    &#8594;
-                </button>
-
-            </div>
-
-            <div class="results-counter" id="resultsCounter">
-                1 / 4
-            </div>
-
-            <!-- ESTADÍSTICAS DE REDES SOCIALES -->
-
-            <div class="social-stats">
-
-                <div class="social-row">
-                    <img src="assets/instagram.webp"
-                        alt="Instagram"
-                        class="social-logo">
-
-                    <div class="social-metric">
-                        <span class="metric-icon">◉</span>
-                        <strong>3 m</strong>
-                    </div>
-
-                    <div class="social-metric">
-                        <img src="assets/heart.webp" alt="">
-                        <strong>200 k</strong>
-                    </div>
-
-                    <div class="social-metric">
-                        <img src="assets/people.webp" alt="">
-                        <strong>6.786</strong>
-                    </div>
-                </div>
-
-                <div class="social-row">
-                    <img src="assets/tiktok.webp"
-                        alt="TikTok"
-                        class="social-logo">
-
-                    <div class="social-metric">
-                        <span class="metric-icon">◉</span>
-                        <strong>8.5 m</strong>
-                    </div>
-
-                    <div class="social-metric">
-                        <img src="assets/heart.webp" alt="">
-                        <strong>1.2 m</strong>
-                    </div>
-
-                    <div class="social-metric">
-                        <img src="assets/people.webp" alt="">
-                        <strong>17.5 k</strong>
-                    </div>
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- SECCIÓN SERVICIOS -->
-
-        <section id="servicios" class="services-section">
-
-            <div class="services-content">
-
-                <h2>Servicios</h2>
-
-                <ul class="services-list">
-                    <li>Vídeos UGC orgánicos</li>
-                    <li>UGC para anuncios</li>
-                    <li>Demostraciones y tutoriales</li>
-                    <li>Colaboraciones en redes</li>
-                </ul>
-
-            </div>
-
-        </section>
-
-        <!-- SECCIÓN FAQ -->
-
-        <section id="faq" class="faq-section">
-
-            <div class="faq-container">
-
-                <h2>FAQ</h2>
-
-                <div class="faq-item">
-                    <h3>¿Cómo podemos trabajar juntos?</h3>
-                    <p>
-                        Puedes contactarme a través del correo
-                        de este portfolio sin compromiso.
-                    </p>
-                </div>
-
-                <div class="faq-item">
-                    <h3>¿Cuánto tiempo tardas en entregar el contenido?</h3>
-                    <p>
-                        Los plazos dependen del tipo de proyecto y su
-                        complejidad. Acordaremos una fecha de entrega
-                        antes de comenzar.
-                    </p>
-                </div>
-
-                <div class="faq-item">
-                    <h3>¿Puedo utilizar tus vídeos en anuncios publicitarios?</h3>
-                    <p>
-                        ¡Por supuesto! Creo contenido tanto para redes
-                        sociales como para campañas publicitarias.
-                        Los derechos y el periodo de uso se acuerdan
-                        previamente.
-                    </p>
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- SECCIÓN CONTACTO -->
-
-        <section id="contacto" class="contact-section">
-
-            <div class="contact-content">
-
-                <h2>Contacto</h2>
-
-                <div class="contact-links">
-
-                    <!-- CORREO -->
-                    <a href="mailto:samueldavila173@gmail.com"
-                    class="contact-item">
-
-                        <img
-                            src="assets/mail.webp"
-                            alt=""
-                            class="contact-icon"
-                        >
-
-                        <span>samueldavila173@gmail.com</span>
-                    </a>
-
-                    <!-- INSTAGRAM -->
-                    <a href="https://www.instagram.com/samudavilaa/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="contact-item">
-
-                        <img
-                            src="assets/instagramwhite.webp"
-                            alt=""
-                            class="contact-icon"
-                        >
-
-                        <span>@samudavilaa</span>
-                    </a>
-
-                    <!-- TIKTOK -->
-                    <a href="https://www.tiktok.com/@samudavila_"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="contact-item">
-
-                        <img
-                            src="assets/tiktokwhite.webp"
-                            alt=""
-                            class="contact-icon"
-                        >
-
-                        <span>@samudavila_</span>
-                    </a>
-
-                </div>
-
-            </div>
-
-        </section>
-
-    </main>
-
+          </div>
+        </div>
+        <div class="portrait"><img src="assets/sobre-mi.webp" width="1080" height="1350" fetchpriority="high" alt="Retrato de Samuel Dávila"></div>
+      </div>
+    </section>
+
+    <!-- Campañas pagadas en los perfiles de Samuel -->
+    <section id="colaboraciones" class="wrap block" aria-labelledby="campaigns">
+      <h2 id="campaigns">Colaboraciones</h2>
+      <article class="campaign">
+        <div class="waves" aria-hidden="true"></div>
+        <div class="campaign-text">
+          <h3>Nextory</h3>
+          <p>Quiero leer más en 2027. Ese fue el punto de partida de mi campaña con Nextory, una app de libros y audiolibros.</p>
+          <p class="platforms"><svg aria-hidden="true"><use href="#tt"/></svg>TikTok <span>·</span><svg aria-hidden="true"><use href="#ig"/></svg>Instagram Stories</p>
+          <a class="pill watch" href="https://www.tiktok.com/@samudavila_/video/7718802880932728086" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true"><use href="#play"/></svg>Ver TikTok <span>0:37</span>
+          </a>
+        </div>
+        <a class="campaign-phone" href="https://www.tiktok.com/@samudavila_/video/7718802880932728086" target="_blank" rel="noopener noreferrer" aria-label="Ver la colaboración remunerada con Nextory en TikTok">
+          <div class="phone-screen">
+            <img src="assets/nextory.jpg" width="540" height="960" alt="Samuel en el vídeo de Nextory">
+            <div class="island" aria-hidden="true"></div>
+          </div>
+        </a>
+      </article>
+    </section>
+
+    <!-- El contenido de las dos galerías está en scripts.js -->
+    <section id="portfolio" class="wrap block" aria-labelledby="ugc-title">
+      <h2 id="ugc-title">Portfolio UGC</h2>
+      <p class="section-note">Deporte y aire libre. Una mochila, cuatro formatos.</p>
+      <div class="clips" id="ugc-grid"></div>
+    </section>
+
+    <section id="resultados" class="results" aria-labelledby="organic-title">
+      <div class="wrap block">
+        <h2 id="organic-title">Resultados orgánicos</h2>
+        <p class="section-note"><strong>4,9 millones de visualizaciones</strong> entre estos cuatro vídeos de TikTok.</p>
+        <div class="clips" id="organic-grid"></div>
+        <details class="audience">
+          <summary>Estadísticas de mis redes</summary>
+          <div class="networks">
+            <article>
+              <h3><svg aria-hidden="true"><use href="#tt"/></svg>TikTok</h3>
+              <dl><div><dt>Seguidores</dt><dd>17,5 mil</dd></div><div><dt>Visualizaciones</dt><dd>8,5 M</dd></div><div><dt>Me gusta</dt><dd>1,2 M</dd></div></dl>
+            </article>
+            <article>
+              <h3><svg aria-hidden="true"><use href="#ig"/></svg>Instagram</h3>
+              <dl><div><dt>Seguidores</dt><dd>6.786</dd></div><div><dt>Visualizaciones</dt><dd>3 M</dd></div><div><dt>Me gusta</dt><dd>200 mil</dd></div></dl>
+            </article>
+          </div>
+          <p class="source">Datos de mi portfolio de noviembre de 2026. Son cifras de cada perfil, independientes de la campaña de Nextory.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="wrap block about" id="sobre-mi" aria-labelledby="about-title">
+      <div class="bio">
+        <h2 id="about-title">Sobre mí</h2>
+        <p>Nací en Lima y crecí en Galicia. Ahora grabo desde A Coruña.</p>
+        <p>En mis redes cuento historias de viajes, cultura y vida al aire libre. Muchas empiezan con una pregunta que me hago por la calle.</p>
+        <p>Para enseñar una mochila, me la llevo de ruta. Para hablar de libros, empiezo por algo que me cuesta a mí también. ¿De dónde saco tiempo para leer?</p>
+      </div>
+      <img src="assets/muro_barranco.jpg" alt="Samuel frente a un mural de Barranco, en Lima" loading="lazy" width="3213" height="1863">
+    </section>
+    <section class="wrap block services" id="servicios" aria-labelledby="services-title">
+      <h2 id="services-title">Servicios</h2>
+      <div class="offerings">
+        <article>
+          <h3>Campañas en mis redes</h3>
+          <p>Preparo el guion, grabo y publico la colaboración en mi perfil de TikTok o Instagram.</p>
+          <a href="#colaboraciones">Ver la campaña de Nextory</a>
+        </article>
+        <article>
+          <h3>UGC para tu marca</h3>
+          <p>Te entrego vídeos editados para tus canales, desde una demostración de producto hasta un tutorial en primera persona.</p>
+          <a href="#portfolio">Ver ejemplos de UGC</a>
+        </article>
+        <article>
+          <h3>Vídeos para anuncios</h3>
+          <p>Adapto el mensaje al público y al objetivo de tu campaña. Acordamos los canales y el tiempo de uso antes de grabar.</p>
+          <a href="mailto:samueldavila173@gmail.com?subject=Propuesta%20de%20v%C3%ADdeo%20para%20anuncios">Pedir presupuesto</a>
+        </article>
+      </div>
+    </section>
+    <section id="faq" class="wrap block faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Preguntas frecuentes</h2>
+      <div class="questions">
+        <details>
+          <summary>¿Puedes publicar el vídeo y entregarlo a mi marca?</summary>
+          <p>Sí. Podemos combinar una publicación en mis redes con una versión para las tuyas. Definimos las piezas y sus usos en la propuesta.</p>
+        </details>
+        <details>
+          <summary>¿Cuánto tardas en entregar el contenido?</summary>
+          <p>Depende de la cantidad de vídeos, las localizaciones y el trabajo de edición. Antes de empezar acordamos una fecha para la primera versión y otra para la entrega final.</p>
+        </details>
+        <details>
+          <summary>¿Puedo usar los vídeos en publicidad?</summary>
+          <p>Sí. Cuéntame en qué plataformas quieres anunciarte y durante cuánto tiempo para incluir los derechos de uso en el presupuesto.</p>
+        </details>
+        <details>
+          <summary>¿Qué necesitas para preparar un presupuesto?</summary>
+          <p>Envíame el nombre de la marca, el objetivo, los formatos y la fecha que tienes en mente. Si ya cuentas con un briefing, puedes adjuntarlo al correo.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contacto" aria-labelledby="contact-title">
+    <div class="wrap">
+      <h2 id="contact-title">¿Hablamos<span>?</span></h2>
+      <p>Cuéntame qué tienes en mente para tu marca.</p>
+      <div class="mail-row">
+        <a href="mailto:samueldavila173@gmail.com"><svg aria-hidden="true"><use href="#mail"/></svg>samueldavila173@gmail.com</a>
+        <button id="copy" aria-label="Copiar correo" title="Copiar correo"><svg aria-hidden="true"><use href="#copy-icon"/></svg></button>
+        <span role="status" id="feedback"></span>
+      </div>
+      <div class="end">
+        <a class="logo" href="#inicio" aria-label="Volver al inicio">SD<span>.</span></a>
+        <div class="socials">
+          <a href="https://www.instagram.com/samudavilaa/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#ig"/></svg>Instagram</a>
+          <a href="https://www.tiktok.com/@samudavila_" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#tt"/></svg>TikTok</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="player" aria-labelledby="player-title">
+    <div class="player-top">
+      <div><p id="player-label"></p><h2 id="player-title"></h2></div>
+      <button aria-label="Cerrar vídeo" id="close-video" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div id="screen"></div>
+    <div class="player-foot">
+      <a id="open-source" href="https://drive.google.com/" target="_blank" rel="noopener noreferrer">Abrir en Drive</a>
+      <button id="next-video">Siguiente vídeo</button>
+    </div>
+  </dialog>
 </body>
 </html>

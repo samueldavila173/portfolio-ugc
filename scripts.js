@@ -1,269 +1,140 @@
-const videos = [
-    {
-        name: "Voz en off",
-        id: "1fcqUgacFOxAl4Y7t6WXKfZimw0hinSgc",
-        thumbnail: "assets/voz-en-off.webp"
-    },
-    {
-        name: "Product Showcase",
-        id: "15Q6O-1q5XRzU1ASNXvfWjcLt57TowwO1",
-        thumbnail: "assets/product-showcase.webp"
-    },
-    {
-        name: "Lifestyle",
-        id: "1_-N1wlf1djd5PUquYPNrR78AJP58QYUs",
-        thumbnail: "assets/lifestyle.webp"
-    },
-    {
-        name: "Talking ahead",
-        id: "1eYqyEzq6fsMUPnUIVnNekv-dXXUTr63k",
-        thumbnail: "assets/talking-ahead.webp"
-    }
+// Los TikToks enlazan a la publicación original. El UGC se reproduce aquí.
+if (location.search === "?movil") {
+  document.documentElement.classList.add("mobile-preview");
+}
+// Para añadir otro ejemplo, copia una fila en la galería correspondiente.
+const ugc = [
+  { title: "Voz en off", cover: "voz-en-off.webp", id: "1fcqUgacFOxAl4Y7t6WXKfZimw0hinSgc" },
+  { title: "Demostración", cover: "product-showcase.webp", id: "15Q6O-1q5XRzU1ASNXvfWjcLt57TowwO1" },
+  { title: "Lifestyle", cover: "lifestyle.webp", id: "1_-N1wlf1djd5PUquYPNrR78AJP58QYUs" },
+  { title: "A cámara", cover: "talking-ahead.webp", id: "1eYqyEzq6fsMUPnUIVnNekv-dXXUTr63k" }
+];
+const organic = [
+  { title: "1,7 M", cover: "1.7m.webp", id: "7686215946263989526" },
+  { title: "1,5 M", cover: "1.5m.webp", id: "7666150507009953046" },
+  { title: "906 mil", cover: "906k.webp", id: "7667232427605069078" },
+  { title: "800 mil", cover: "800k.webp", id: "7587084146011426070" }
 ];
 
-const track = document.getElementById("carouselTrack");
-const counter = document.getElementById("carouselCounter");
+const find = (selector) => document.querySelector(selector);
+const menuButton = find("#menu-button");
+const menuOpen = () => menuButton.getAttribute("aria-expanded") === "true";
+function setMenu(open) {
+  menuButton.setAttribute("aria-expanded", String(open));
+  menuButton.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+}
+menuButton.addEventListener("click", () => setMenu(!menuOpen()));
+document.addEventListener("click", e => {
+  if (menuOpen() && !menuButton.contains(e.target)) setMenu(false);
+});
+document.addEventListener("focusin", e => {
+  if (!find(".top").contains(e.target)) setMenu(false);
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && menuOpen()) {
+    setMenu(false);
+    menuButton.focus();
+  }
+});
+matchMedia("(min-width: 940px)").addEventListener("change", () => setMenu(false));
 
-let currentIndex = 0;
-let playingIndex = null;
+const waves = find(".waves");
+for (let i=0; i<10; i++) {
+  const page = document.createElement("i");
+  page.style.transform = "translateY(" + (i*2.7) + "%) rotate(" + (i*1.35) + "deg)";
+  waves.appendChild(page);
+}
 
-function createSlide(index, position) {
-    const video = videos[index];
-
-    const slide = document.createElement("div");
-    slide.className = "video-slide";
-
-    if (position === "center") {
-        slide.classList.add("active");
+const player = find("#player");
+const screenArea = find("#screen");
+const nextButton = find("#next-video");
+const source = find("#open-source");
+let activeIndex = 0;
+const tiktokURL = id => "https://www.tiktok.com/@samudavila_/video/" + id;
+const driveURL = id => "https://drive.google.com/file/d/" + id;
+function showUGC(index) {
+  activeIndex = index;
+  const item = ugc[index];
+  find("#player-label").textContent = "Portfolio UGC · " + (index + 1) + " / " + ugc.length;
+  find("#player-title").textContent = item.title;
+  nextButton.hidden = ugc.length === 1;
+  source.href = driveURL(item.id) + "/view";
+  const frame = document.createElement("iframe");
+  frame.title = "Portfolio UGC · " + item.title;
+  frame.allow = "autoplay; fullscreen; picture-in-picture; encrypted-media";
+  frame.allowFullscreen = true;
+  frame.src = driveURL(item.id) + "/preview";
+  screenArea.style.backgroundImage = 'url("assets/' + item.cover + '")';
+  screenArea.replaceChildren(frame);
+  if (!player.open) player.showModal();
+}
+function renderGallery(target, items, kind) {
+  items.forEach((item, index) => {
+    const link = document.createElement("a");
+    const organicClip = kind === "organic";
+    link.href = organicClip ? tiktokURL(item.id) : driveURL(item.id) + "/view";
+    link.className = "clip";
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.setAttribute("aria-label", "Reproducir " + (organicClip ? "TikTok con " + item.title + " visualizaciones" : "UGC · " + item.title));
+    link.innerHTML =
+      '<img src="assets/' + item.cover + '" loading="lazy" alt="" width="360" height="640">' +
+      '<span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span>' +
+      '<span class="clip-info"><span class="clip-name">' + item.title + '</span>' +
+      (organicClip ? '<span class="clip-kind">visualizaciones</span>' : '') + '</span>';
+    if (!organicClip) {
+      link.addEventListener("click", event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !player.showModal) return;
+        event.preventDefault();
+        showUGC(index);
+      });
     }
-
-    const frame = document.createElement("div");
-    frame.className = "video-frame";
-
-    if (position === "center" && playingIndex === index) {
-        const iframe = document.createElement("iframe");
-        iframe.src =
-            `https://drive.google.com/file/d/${video.id}/preview`;
-        iframe.title = video.name;
-        iframe.allow = "autoplay; fullscreen";
-        iframe.allowFullscreen = true;
-        frame.appendChild(iframe);
-    } else {
-        const placeholder = document.createElement("button");
-        placeholder.className = "video-placeholder";
-
-        const thumbnail = document.createElement("img");
-        thumbnail.src = video.thumbnail;
-        thumbnail.alt = `Miniatura de ${video.name}`;
-        thumbnail.className = "video-thumbnail";
-
-        const playIcon = document.createElement("span");
-        playIcon.className = "play-icon";
-        playIcon.textContent = "▶";
-
-        placeholder.appendChild(thumbnail);
-        placeholder.appendChild(playIcon);
-        placeholder.setAttribute(
-            "aria-label",
-            `Reproducir ${video.name}`
-        );
-
-        placeholder.addEventListener("click", () => {
-            if (position !== "center") {
-                currentIndex = index;
-            }
-
-            playingIndex = index;
-            renderCarousel();
-        });
-
-        frame.appendChild(placeholder);
-    }
-
-    const name = document.createElement("p");
-    name.className = "video-name";
-    name.textContent = video.name;
-
-    slide.appendChild(frame);
-    slide.appendChild(name);
-
-    return slide;
+    find(target).appendChild(link);
+  });
 }
+renderGallery("#ugc-grid", ugc, "ugc");
+renderGallery("#organic-grid", organic, "organic");
+nextButton.addEventListener("click", () => showUGC((activeIndex + 1) % ugc.length));
+find("#close-video").addEventListener("click", () => player.close());
+player.addEventListener("click", event => {
+  const box = player.getBoundingClientRect();
+  if (event.target === player && (event.clientX<box.left || event.clientX>box.right ||
+    event.clientY<box.top || event.clientY>box.bottom)) player.close();
+});
+player.addEventListener("close", () => screenArea.replaceChildren());
 
-function renderCarousel() {
-    track.innerHTML = "";
+let clearFeedback;
+find("#copy").addEventListener("click", async () => {
+  const email = find(".mail-row a");
+  const feedback = find("#feedback");
+  try {
+    await navigator.clipboard.writeText(email.textContent.trim());
+    feedback.textContent = "Correo copiado";
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(email);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    feedback.textContent = "Copia el correo seleccionado";
+  }
+  clearTimeout(clearFeedback);
+  clearFeedback=setTimeout(() => feedback.textContent="", 2600);
+});
 
-    const total = videos.length;
-
-    const previous = (currentIndex - 1 + total) % total;
-    const next = (currentIndex + 1) % total;
-
-    track.appendChild(createSlide(previous, "left"));
-    track.appendChild(createSlide(currentIndex, "center"));
-    track.appendChild(createSlide(next, "right"));
-
-    counter.textContent = `${currentIndex + 1} / ${total}`;
+// Destaca la sección que se está leyendo en el menú.
+const sections = Array.from(document.querySelectorAll('#menu a')).map(link => ({
+  link, section: document.getElementById(link.hash.slice(1))
+}));
+let lastActive;
+function updateMenu(){
+  const y = window.innerHeight * .38;
+  const active = find("#contacto").getBoundingClientRect().top < y ? null :
+    sections.filter(row => row.section.getBoundingClientRect().top <= y).pop();
+  if (lastActive === active) return;
+  lastActive?.link.removeAttribute('aria-current');
+  active?.link.setAttribute('aria-current','location');
+  lastActive = active;
 }
-
-function moveCarousel(direction) {
-    playingIndex = null;
-
-    currentIndex =
-        (currentIndex + direction + videos.length) % videos.length;
-
-    renderCarousel();
-}
-
-document.querySelector(".carousel-arrow.prev")
-    .addEventListener("click", () => moveCarousel(-1));
-
-document.querySelector(".carousel-arrow.next")
-    .addEventListener("click", () => moveCarousel(1));
-
-renderCarousel();
-
-
-
-// =========================
-// CARRUSEL RESULTADOS
-// =========================
-
-const resultsVideos = [
-    {
-        views: "1.7m",
-        id: "7686215946263989526",
-        thumbnail: "assets/1.7m.webp"
-    },
-    {
-        views: "1.5m",
-        id: "7666150507009953046",
-        thumbnail: "assets/1.5m.webp"
-    },
-    {
-        views: "800k",
-        id: "7587084146011426070",
-        thumbnail: "assets/800k.webp"
-    },
-    {
-        views: "906k",
-        id: "7667232427605069078",
-        thumbnail: "assets/906k.webp"
-    }
-];
-
-const resultsTrack = document.getElementById("resultsTrack");
-const resultsCounter = document.getElementById("resultsCounter");
-
-let resultsIndex = 0;
-let resultsPlaying = null;
-
-function createResultSlide(index, position) {
-
-    const video = resultsVideos[index];
-
-    const slide = document.createElement("div");
-    slide.className = "results-slide";
-
-    if (position === "center") {
-        slide.classList.add("active");
-    }
-
-    const frame = document.createElement("div");
-    frame.className = "results-frame";
-
-    if (position === "center" && resultsPlaying === index) {
-
-        const iframe = document.createElement("iframe");
-
-        iframe.src =
-            `https://www.tiktok.com/player/v1/${video.id}?description=0&music_info=0&loop=1`;
-
-        iframe.title = `Vídeo con ${video.views} visualizaciones`;
-        iframe.allow = "autoplay; fullscreen";
-        iframe.allowFullscreen = true;
-
-        frame.appendChild(iframe);
-
-    } else {
-
-        const button = document.createElement("button");
-        button.className = "results-thumbnail";
-        button.setAttribute(
-            "aria-label",
-            `Reproducir vídeo de ${video.views} visualizaciones`
-        );
-
-        const img = document.createElement("img");
-        img.src = video.thumbnail;
-        img.alt = "";
-        img.loading = "lazy";
-
-        const play = document.createElement("span");
-        play.className = "results-play";
-        play.textContent = "▶";
-
-        button.appendChild(img);
-        button.appendChild(play);
-
-        button.addEventListener("click", () => {
-            resultsIndex = index;
-            resultsPlaying = index;
-            renderResults();
-        });
-
-        frame.appendChild(button);
-    }
-
-    const label = document.createElement("p");
-    label.className = "results-views";
-    label.textContent = video.views;
-
-    slide.appendChild(frame);
-    slide.appendChild(label);
-
-    return slide;
-}
-
-function renderResults() {
-
-    resultsTrack.innerHTML = "";
-
-    const total = resultsVideos.length;
-
-    const previous = (resultsIndex - 1 + total) % total;
-    const next = (resultsIndex + 1) % total;
-
-    resultsTrack.appendChild(
-        createResultSlide(previous, "left")
-    );
-
-    resultsTrack.appendChild(
-        createResultSlide(resultsIndex, "center")
-    );
-
-    resultsTrack.appendChild(
-        createResultSlide(next, "right")
-    );
-
-    resultsCounter.textContent =
-        `${resultsIndex + 1} / ${total}`;
-}
-
-function moveResults(direction) {
-
-    resultsPlaying = null;
-
-    resultsIndex =
-        (resultsIndex + direction + resultsVideos.length)
-        % resultsVideos.length;
-
-    renderResults();
-}
-
-document.querySelector(".results-prev")
-    .addEventListener("click", () => moveResults(-1));
-
-document.querySelector(".results-next")
-    .addEventListener("click", () => moveResults(1));
-
-renderResults();
+document.addEventListener('scroll', updateMenu, {passive:true});
+updateMenu();
