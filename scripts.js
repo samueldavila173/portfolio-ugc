@@ -38,12 +38,85 @@ document.addEventListener("keydown", e => {
 });
 matchMedia("(min-width: 940px)").addEventListener("change", () => setMenu(false));
 
-const waves = find(".waves");
-for (let i=0; i<10; i++) {
-  const page = document.createElement("i");
-  page.style.transform = "translateY(" + (i*2.7) + "%) rotate(" + (i*1.35) + "deg)";
-  waves.appendChild(page);
+// Ondas y navegación de las colaboraciones
+document.querySelectorAll(".campaign .waves").forEach(waves => {
+  for (let i = 0; i < 10; i++) {
+    const wave = document.createElement("i");
+    wave.style.transform = "translateY(" + (i * 2.7) + "%) rotate(" + (i * 1.35) + "deg)";
+    waves.appendChild(wave);
+  }
+});
+
+function initCampaigns() {
+  const section = document.getElementById("colaboraciones");
+  const track = section?.querySelector(".campaign-track");
+  if (!track) return;
+
+  const cards = Array.from(track.querySelectorAll(".campaign"));
+  if (cards.length < 2) return;
+
+  const controls = section.querySelector(".campaign-controls");
+  const bar = controls.querySelector(".campaign-dots");
+  const [prev, next] = controls.querySelectorAll(".campaign-arrows button");
+  const last = cards.length - 1;
+  let active = -1;
+
+  function goToCard(index) {
+    // Solo se desplaza la fila, sin mover la página en vertical.
+    const card = cards[index];
+    if (!card) return;
+    track.scrollTo({ left: card.offsetLeft - cards[0].offsetLeft });
+  }
+
+  const dots = cards.map((card, index) => {
+    const name = card.querySelector("h3").textContent.trim();
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.setAttribute("aria-label", "Mostrar " + name + ", " + (index + 1) + " de " + cards.length);
+    dot.setAttribute("aria-controls", track.id);
+    dot.addEventListener("click", () => goToCard(index));
+    bar.appendChild(dot);
+    return dot;
+  });
+
+  function syncControls() {
+    const center = track.scrollLeft + track.clientWidth / 2;
+    const distance = card => Math.abs(card.offsetLeft + card.offsetWidth / 2 - center);
+    const nearest = cards.reduce((a, b) => distance(a) <= distance(b) ? a : b);
+    const index = cards.indexOf(nearest);
+    if (index === active) return;
+    dots[active]?.removeAttribute("aria-current");
+    active = index;
+    dots[active].setAttribute("aria-current", "true");
+    prev.setAttribute("aria-disabled", String(active === 0));
+    next.setAttribute("aria-disabled", String(active === last));
+  }
+
+  prev.addEventListener("click", () => goToCard(active - 1));
+  next.addEventListener("click", () => goToCard(active + 1));
+  track.addEventListener("scroll", syncControls, { passive: true });
+  section.addEventListener("keydown", event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+    if (!step) return;
+    event.preventDefault();
+    const index = active + step;
+    if (!cards[index]) return;
+    if (bar.contains(event.target)) dots[index].focus({ preventScroll: true });
+    if (event.target.closest(".campaign")) {
+      cards[index].querySelector(".watch").focus({ preventScroll: true });
+    }
+    goToCard(index);
+  });
+
+  controls.hidden = false;
+  syncControls();
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(syncControls).observe(track);
+  }
 }
+
+initCampaigns();
 
 const player = find("#player");
 const screenArea = find("#screen");

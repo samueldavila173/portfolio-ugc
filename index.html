@@ -75,25 +75,58 @@
     </section>
 
     <!-- Campañas pagadas en los perfiles de Samuel -->
-    <section id="colaboraciones" class="wrap block" aria-labelledby="campaigns">
+    <section id="colaboraciones" class="wrap block" aria-labelledby="campaigns" aria-roledescription="carrusel">
       <h2 id="campaigns">Colaboraciones</h2>
-      <article class="campaign">
-        <div class="waves" aria-hidden="true"></div>
-        <div class="campaign-text">
-          <h3>Nextory</h3>
-          <p>Quiero leer más en 2027. Ese fue el punto de partida de mi campaña con Nextory, una app de libros y audiolibros.</p>
-          <p class="platforms"><svg aria-hidden="true"><use href="#tt"/></svg>TikTok <span>·</span><svg aria-hidden="true"><use href="#ig"/></svg>Instagram Stories</p>
-          <a class="pill watch" href="https://www.tiktok.com/@samudavila_/video/7718802880932728086" target="_blank" rel="noopener noreferrer">
-            <svg aria-hidden="true"><use href="#play"/></svg>Ver TikTok <span>0:37</span>
-          </a>
-        </div>
-        <a class="campaign-phone" href="https://www.tiktok.com/@samudavila_/video/7718802880932728086" target="_blank" rel="noopener noreferrer" aria-label="Ver la colaboración remunerada con Nextory en TikTok">
-          <div class="phone-screen">
-            <img src="assets/nextory.jpg" width="540" height="960" alt="Samuel en el vídeo de Nextory">
-            <div class="island" aria-hidden="true"></div>
+
+      <div class="campaign-track" id="campaign-track" tabindex="0" role="group" aria-label="Campañas de Samuel">
+        <article class="campaign campaign-holafly" aria-labelledby="brand-holafly">
+          <div class="waves" aria-hidden="true"></div>
+          <div class="campaign-text">
+            <h3 id="brand-holafly">Holafly</h3>
+            <p>En Perú pagué 100 € de roaming. En mi campaña con Holafly cuento cómo evitar ese gasto con una eSIM.</p>
+            <p class="platforms"><svg aria-hidden="true"><use href="#tt"/></svg>TikTok <span>·</span><svg aria-hidden="true"><use href="#ig"/></svg>Instagram Stories</p>
+            <a class="pill watch" href="https://www.tiktok.com/@samudavila_/video/7723622113868860675" target="_blank" rel="noopener noreferrer" aria-label="Ver TikTok de Holafly, 55 segundos">
+              <svg aria-hidden="true"><use href="#play"/></svg>Ver TikTok <span>0:55</span>
+            </a>
           </div>
-        </a>
-      </article>
+          <a class="campaign-phone" href="https://www.tiktok.com/@samudavila_/video/7723622113868860675" target="_blank" rel="noopener noreferrer" aria-label="Ver la colaboración con Holafly en TikTok">
+            <div class="phone-screen">
+              <img src="assets/muro_barranco.jpg" width="3213" height="1863" alt="Samuel en Barranco, Lima">
+              <div class="island" aria-hidden="true"></div>
+            </div>
+          </a>
+        </article>
+
+        <article class="campaign" aria-labelledby="brand-nextory">
+          <div class="waves" aria-hidden="true"></div>
+          <div class="campaign-text">
+            <h3 id="brand-nextory">Nextory</h3>
+            <p>Quiero leer más en 2027. Ese fue el punto de partida de mi campaña con Nextory, una app de libros y audiolibros.</p>
+            <p class="platforms"><svg aria-hidden="true"><use href="#tt"/></svg>TikTok <span>·</span><svg aria-hidden="true"><use href="#ig"/></svg>Instagram Stories</p>
+            <a class="pill watch" href="https://www.tiktok.com/@samudavila_/video/7718802880932728086" target="_blank" rel="noopener noreferrer" aria-label="Ver TikTok de Nextory, 37 segundos">
+              <svg aria-hidden="true"><use href="#play"/></svg>Ver TikTok <span>0:37</span>
+            </a>
+          </div>
+          <a class="campaign-phone" href="https://www.tiktok.com/@samudavila_/video/7718802880932728086" target="_blank" rel="noopener noreferrer" aria-label="Ver la colaboración remunerada con Nextory en TikTok">
+            <div class="phone-screen">
+              <img src="assets/nextory.jpg" width="540" height="960" alt="Samuel en el vídeo de Nextory">
+              <div class="island" aria-hidden="true"></div>
+            </div>
+          </a>
+        </article>
+      </div>
+
+      <div class="campaign-controls" hidden>
+        <div class="campaign-dots" role="group" aria-label="Elegir colaboración"></div>
+        <div class="campaign-arrows">
+          <button type="button" aria-controls="campaign-track" aria-label="Colaboración anterior">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button type="button" aria-controls="campaign-track" aria-label="Colaboración siguiente">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
     </section>
 
     <!-- El contenido de las dos galerías está en scripts.js -->
@@ -140,7 +173,7 @@
         <article>
           <h3>Campañas en mis redes</h3>
           <p>Preparo el guion, grabo y publico la colaboración en mi perfil de TikTok o Instagram.</p>
-          <a href="#colaboraciones">Ver la campaña de Nextory</a>
+          <a href="#colaboraciones">Ver mis colaboraciones</a>
         </article>
         <article>
           <h3>UGC para tu marca</h3>
