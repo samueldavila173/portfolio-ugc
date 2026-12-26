@@ -1381,3 +1381,64 @@ html.mobile-preview {
 html.mobile-preview::-webkit-scrollbar {
   display: none;
 }
+
+/* Holafly · franja de afiliación */
+.holafly {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px clamp(6px, 20vw - 60px, 34px);
+  min-height: 44px;
+  padding: 6px 8px;
+  background: #d73c50;
+  color: #fff;
+  text-align: center;
+  font-size: clamp(.75rem, 3.35vw, .875rem);
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+
+.holafly-logo {
+  width: clamp(62px, 19.5vw, 84px);
+  height: auto;
+}
+
+.holafly-oferta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.holafly-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: .35em;
+  padding: .5em .7em;
+  border-radius: 99px;
+  background: #fff;
+  color: var(--ink);
+  font-size: .92em;
+  font-weight: 700;
+}
+
+.holafly-cta svg {
+  width: 1em;
+  height: 1em;
+}
+
+.holafly:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -3px;
+}
+
+.holafly:is(:hover, :focus-visible) .holafly-cta {
+  background: var(--light);
+}
+
+@media (min-width: 40rem) {
+  .holafly-oferta {
+    flex-direction: row;
+    gap: 1em;
+  }
+}
